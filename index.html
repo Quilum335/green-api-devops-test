@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GREEN-API DevOps Test</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="browser">
+      <div class="browser__bar" aria-hidden="true">
+        <span class="browser__dot browser__dot--red"></span>
+        <span class="browser__dot browser__dot--yellow"></span>
+        <span class="browser__dot browser__dot--green"></span>
+        <div class="browser__tab"></div>
+      </div>
+
+      <div class="browser__nav" aria-hidden="true">
+        <span class="browser__arrow"></span>
+        <span class="browser__arrow browser__arrow--right"></span>
+        <span class="browser__reload"></span>
+        <div class="browser__address"></div>
+      </div>
+
+      <section class="workspace" aria-labelledby="page-title">
+        <form class="controls" id="api-form">
+          <h1 id="page-title">GREEN-API</h1>
+
+          <label class="field">
+            <span class="field__label">idInstance</span>
+            <input
+              class="field__control"
+              id="idInstance"
+              name="idInstance"
+              type="text"
+              inputmode="numeric"
+              placeholder="idInstance"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span class="field__label">ApiTokenInstance</span>
+            <input
+              class="field__control"
+              id="apiTokenInstance"
+              name="apiTokenInstance"
+              type="text"
+              placeholder="ApiTokenInstance"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <button class="action" type="button" data-method="getSettings">getSettings</button>
+          <button class="action" type="button" data-method="getStateInstance">getStateInstance</button>
+
+          <div class="method-group" aria-label="sendMessage">
+            <label class="field">
+              <span class="field__label">chatId</span>
+              <input
+                class="field__control"
+                id="messageChatId"
+                type="text"
+                inputmode="tel"
+                placeholder="77771234567"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field__label">message</span>
+              <textarea
+                class="field__control field__control--message"
+                id="messageText"
+                placeholder="Hello world!"
+              ></textarea>
+            </label>
+
+            <button class="action" type="button" data-method="sendMessage">sendMessage</button>
+          </div>
+
+          <div class="method-group" aria-label="sendFileByUrl">
+            <label class="field">
+              <span class="field__label">chatId</span>
+              <input
+                class="field__control"
+                id="fileChatId"
+                type="text"
+                inputmode="tel"
+                placeholder="77771234567"
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field">
+              <span class="field__label">urlFile</span>
+              <input
+                class="field__control"
+                id="fileUrl"
+                type="url"
+                placeholder="https://mysite.com/img/horse.png"
+                autocomplete="off"
+              />
+            </label>
+
+            <button class="action" type="button" data-method="sendFileByUrl">sendFileByUrl</button>
+          </div>
+        </form>
+
+        <section class="response" aria-labelledby="response-title">
+          <h2 id="response-title">Ответ:</h2>
+          <textarea
+            class="response__output"
+            id="responseOutput"
+            readonly
+            spellcheck="false"
+            aria-live="polite"
+          ></textarea>
+        </section>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
